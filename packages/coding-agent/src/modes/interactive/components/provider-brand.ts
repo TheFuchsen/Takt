@@ -4,7 +4,9 @@
  */
 
 import { type Color, foregroundAnsi, mixColors, parseColor, type TUI } from "@earendil-works/pi-tui";
-import { RADIUS_PROVIDER_ID } from "../../../core/radius.ts";
+
+const RADIUS_PROVIDER_ID = "radius";
+
 import { theme } from "../theme/theme.ts";
 
 /** Colors `text` for animation time `elapsedMs`. */
