@@ -1,4 +1,4 @@
-import { type ClientIdentity, PI_ATTRIBUTION } from "@earendil-works/pi-ai";
+import { type ClientIdentity, TAKT_ATTRIBUTION } from "@earendil-works/pi-ai";
 import { VERSION } from "../config.ts";
 
 /**
@@ -9,6 +9,6 @@ export function getClientIdentity(): ClientIdentity {
 	return {
 		userAgent: "detailed",
 		version: VERSION,
-		attribution: PI_ATTRIBUTION,
+		attribution: TAKT_ATTRIBUTION,
 	};
 }

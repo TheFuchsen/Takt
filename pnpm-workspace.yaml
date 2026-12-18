@@ -1,0 +1,53 @@
+# Takt workspace, converted from npm workspaces (Takt AGENTS: the package manager is pnpm).
+# Scope: the eight packages the fork carries, telemetry included because packages/ai still
+# depends on it until T-1 removes it. The rest of upstream's package list, chord, durable,
+# env and evals plus every app, was deleted in T-2 and stays out of the graph.
+packages:
+  - packages/agent
+  - packages/ai
+  - packages/codemode
+  - packages/coding-agent
+  - packages/mcp
+  - packages/schema
+  - packages/telemetry
+  - packages/tui
+
+# The inherited manifests ask for plain versions like "1.7.0" instead of the workspace
+# protocol, and pnpm 10 stopped linking workspace packages by default, so without these
+# two the dependency graph would resolve @earendil-works/* from the npm registry and we
+# would build against upstream's published artifact instead of our own source.
+linkWorkspacePackages: true
+preferWorkspacePackages: true
+
+# Carried over from .npmrc (min-release-age=2 with the org excluded): a dependency has
+# to exist for two days before we take it. Excluded for our own packages, which are
+# born today. Values in minutes, the unit pnpm uses.
+minimumReleaseAge: 2880
+minimumReleaseAgeExclude:
+  - '@earendil-works/*'
+  - '@thefuchsen/*'
+
+# The build-script gate, AGENTS: a dependency builds only when it is named with a
+# reason, and nothing is named. strictDepBuilds is off, and the pairing is deliberate.
+# The door is the empty allow-list, the thing that stops a dependency from executing at
+# install time, while strict mode is only an error code, and pnpm 12 raises it for every
+# skipped script whether it was acknowledged or not. A fork that builds nothing would fail
+# every install forever, `pnpm install --ignore-scripts` included, so the standing
+# command is the plain `pnpm install`. A dependency that genuinely needs a build gets an
+# entry in the allow-list with its reason, and that is the decision this file refuses to
+# make on anyone's behalf.
+# These three are the dependencies that carry build scripts, named with why each one
+# stays unbuilt. esbuild answers 0.28.2 with its script skipped because pnpm takes the
+# platform binary from its optional dependency @esbuild/win32-x64; protobufjs uses its
+# postinstall for a donation notice; canvas is a devDependency of packages/ai for image
+# tests, and the day a test genuinely needs a native build it gets an entry in the
+# allow-list with its reason.
+strictDepBuilds: false
+ignoredBuiltDependencies:
+  - canvas
+  - esbuild
+  - protobufjs
+
+# Ported from the .npmrc that came with the fork, the file itself is gone with the npm
+# ruling: an added dependency is pinned to an exact version, no caret.
+savePrefix: ''
