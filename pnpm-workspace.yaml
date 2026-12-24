@@ -1,7 +1,6 @@
 # Takt workspace, converted from npm workspaces (Takt AGENTS: the package manager is pnpm).
-# Scope: the eight packages the fork carries, telemetry included because packages/ai still
-# depends on it until T-1 removes it. The rest of upstream's package list, chord, durable,
-# env and evals plus every app, was deleted in T-2 and stays out of the graph.
+# Scope: the seven packages the fork carries. Telemetry left with T-1, and the rest of
+# upstream's package list, chord, durable, env and evals plus every app, was deleted in T-2.
 packages:
   - packages/agent
   - packages/ai
@@ -9,8 +8,12 @@ packages:
   - packages/coding-agent
   - packages/mcp
   - packages/schema
-  - packages/telemetry
   - packages/tui
+  # Example projects are members so their declared dependencies install, the same reason
+  # upstream listed them: the examples leg of the type gate only means something when
+  # node_modules is real. The two hosted-provider examples left with the fleet cut.
+  - packages/coding-agent/examples/extensions/with-deps
+  - packages/coding-agent/examples/extensions/gondolin
 
 # The inherited manifests ask for plain versions like "1.7.0" instead of the workspace
 # protocol, and pnpm 10 stopped linking workspace packages by default, so without these

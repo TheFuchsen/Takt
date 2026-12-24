@@ -1,7 +1,7 @@
 /**
  * An Agent with the tools of an MCP server plus a codemode tool that calls them from JavaScript.
  *
- *   ANTHROPIC_API_KEY=... node packages/agent/examples/mcp-codemode/main.ts \
+ * Runs against the local provider, so an OpenAI-compatible server has to be reachable:\n *   node packages/agent/examples/mcp-codemode/main.ts \
  *     npx -y @modelcontextprotocol/server-filesystem .
  *
  * The arguments are the command that starts a stdio MCP server.
@@ -9,7 +9,7 @@
 
 import { Agent } from "@earendil-works/pi-agent-core";
 import { createModels } from "@earendil-works/pi-ai";
-import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
+import { localProvider } from "@earendil-works/pi-ai/providers/local";
 import { McpClient, StdioTransport } from "@earendil-works/pi-mcp";
 import { createCodemodeTool, createMcpTools, createNestedToolRunner } from "./tools.ts";
 
@@ -20,8 +20,8 @@ if (!command) {
 }
 
 const models = createModels();
-models.setProvider(anthropicProvider());
-const model = models.getModel("anthropic", "claude-sonnet-4-6");
+models.setProvider(localProvider());
+const model = models.getModel("local", "qwen3.8-flash-next");
 if (!model) throw new Error("Model not found");
 
 const client = new McpClient({ name: "pi-agent-example", version: "1.0.0" });
