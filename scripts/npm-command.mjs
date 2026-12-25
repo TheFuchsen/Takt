@@ -1,8 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 
-/** npm and pnpm agree on the flags these scripts use, except that pnpm's `pack` has no
- * `--ignore-scripts` and takes the same setting as a config value instead. */
+/** pnpm's `pack` takes the script-skipping setting as a config value, npm as a flag. */
 function adaptToPnpm(args, cli) {
 	if (!/pnpm/i.test(cli) || args[0] !== "pack") return args;
 	return args.map((arg) => (arg === "--ignore-scripts" ? "--config.ignore-scripts=true" : arg));
@@ -13,5 +12,8 @@ export function execNpmSync(args, options = {}) {
 	const npmCli = process.env.npm_execpath;
 	if (!npmCli) throw new Error("Cannot locate npm on Windows. Run this command through its npm script.");
 	if (!existsSync(npmCli)) throw new Error(`Cannot locate the npm CLI: ${npmCli}`);
-	return execFileSync(process.execPath, [npmCli, ...adaptToPnpm(args, npmCli)], options);
+	const cliArgs = adaptToPnpm(args, npmCli);
+	// node can run a JavaScript CLI, a native binary has to be exec'd directly.
+	if (/\.(c|m)?js$/i.test(npmCli)) return execFileSync(process.execPath, [npmCli, ...cliArgs], options);
+	return execFileSync(npmCli, cliArgs, options);
 }

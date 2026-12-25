@@ -29,8 +29,7 @@ export function suiteFiles(): SuiteFile[] {
 		["draft7", "7"],
 	] as const) {
 		for (const path of jsonFiles(join(root, "tests", dir))) {
-			// Forward slashes on every platform: the name keys the known-failure list and decides
-			// whether a file is a format suite, both written with "/".
+			// Case names use "/" on every platform, the known-failure keys and the format check say so.
 			const name = relative(join(root, "tests"), path)
 				.replaceAll("\\", "/")
 				.replace(/\.json$/, "");
